@@ -140,7 +140,7 @@ const httpServer = createServer(async (req: IncomingMessage, res: ServerResponse
             transports.delete(transport.sessionId);
             console.log(`[SSE] Connexion fermée → ${transport.sessionId}`);
         };
-        const server = createMcpServer(); // ✅ nouvelle instance par connexion
+        const server = createMcpServer();
         await server.connect(transport);
         console.log(`[SSE] Nouvelle connexion → ${transport.sessionId}`);
         return;
@@ -167,7 +167,7 @@ const httpServer = createServer(async (req: IncomingMessage, res: ServerResponse
 });
 
 httpServer.listen(PORT, () => {
-    console.log(`\n🚀 MCP Server démarré sur http://localhost:${PORT}`);
+    console.log(`\n MCP Server démarré sur http://localhost:${PORT}`);
     console.log(`   → SSE stream : GET  /mcp`);
     console.log(`   → Messages   : POST /mcp/message?sessionId=<id>`);
     console.log(`   → Health     : GET  /health\n`);
